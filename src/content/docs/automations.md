@@ -3,7 +3,7 @@ title: "Automations"
 label: "Automations"
 order: 2
 source: "docs/AUTOMATIONS.md"
-commit: "1315dea1c7547d3119b713f18d51197539c3a379"
+commit: "42b04ad0bc4e5466ddf77805383a3fd1a63d4040"
 ---
 **Built and on for every host from v0.1.0-preview.87, except where marked planned.** A host older than that has no automations, and the desktop hides the section for it. The project owner agreed the product
 decisions and the host contract below. Each pull request that changes storage

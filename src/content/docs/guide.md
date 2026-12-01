@@ -3,7 +3,7 @@ title: "Plait user guide"
 label: "Guide"
 order: 0
 source: "docs/GUIDE.md"
-commit: "1315dea1c7547d3119b713f18d51197539c3a379"
+commit: "42b04ad0bc4e5466ddf77805383a3fd1a63d4040"
 ---
 Plait is a native Mac app (Apple Silicon, macOS 15 or later) for working with coding agents through a separate host process. Closing or updating the app never stops accepted work. The bundle declares macOS 15, while packaging CI runs on macOS 26; older-system runtime acceptance is not yet complete.
 
@@ -253,6 +253,18 @@ If any file changed after the run ended, Undo changes nothing and opens **Change
 - **New issue and Edit:** **New issue** in the Issues tab and **Edit** in an issue's details open a title and a Markdown description. Enter in the title moves to the description, Enter there starts a new line, and Cmd-Enter or **Save** saves; nothing is sent before that. Edit starts from the issue's exact text as Linear stores it; an issue too long to edit without losing text says to edit it in Linear. Unsaved text is kept, also across quitting Plait and switching projects, until you save it or press **Discard**. Each form keeps one request ID, written to disk with its text before Save sends anything, so saving again after a lost reply or a crash returns what happened instead of creating a second issue. While a save is in flight the form is read-only; if it fails, your text is still there. A new issue's draft keeps the team it was written for, and says so if the project's linked team changed. Writing needs a Linear key with write access.
 - **Concurrent edits:** Before saving an edit, Plait checks when Linear last changed the issue. If it changed since you opened the editor, Plait stops and shows Linear's version above your draft. Linear can still accept another edit between that check and the save, and Plait can overwrite it without seeing it. After Linear accepts the save, the host refreshes the issue once and compares the fields you sent. If they differ, Plait says someone else may have changed the issue and shows the refreshed version above your draft. Choose **Keep editing mine** to continue from that version or **Discard mine** to drop your draft. If Plait cannot verify the text, it tells you the save went through and keeps your draft. The refresh only shows what Linear returned at that moment.
 - Live verification against Linear's API remains open.
+
+## Automations
+
+An automation is a thread that the host runs on a schedule. The app does not need to be open. Each automation appears under **Automations** in the sidebar, below **Projects**, with a card that shows where it works, its next run and how its last run ended. The full design is in [Automations](/docs/automations).
+
+- **Make one:** Click **New automation…** in the Automations section, or choose **Make automation from this thread** from a thread's ⋯ menu or the command palette to start from its project, harness, model and last message. In a Pi thread you can also ask for something to happen on a schedule: Pi drafts it, and **Review and create…** opens the form filled in. Nothing is scheduled until you press **Create**.
+- **Where it works:** **This project (own worktree)** gives the automation its own worktree, so your checkout is never touched; **An existing worktree** and **Folder** run in the place you choose. An automation never commits or pushes. Review its changes in Changes or the Worktrees tab.
+- **When:** once, hourly, daily at a time, on weekdays at a time, or weekly on chosen days, in a time zone that defaults to this Mac's. The form shows the next three run times before you create it.
+- **Each run is a turn** in the automation's one thread, so the agent sees what it did last time. You can type in the thread between runs. A finished run marks the thread unread; a run that needs an approval, fails or is interrupted shows in **Needs you**.
+- **Controls:** **Run now**, **Pause** and **Resume**, **Edit** and **Delete** on the card. Edit can change everything except where it works and its harness; the schedule continues from the moment you save.
+- **Missed runs:** a run cannot start while the host is down or the Mac is asleep. When the host comes back, the latest missed run starts once if it is still inside the catch-up window (30 minutes for hourly schedules, 12 hours otherwise, editable in the form). Older ones are recorded as missed, never run in a burst. A run that falls due while the previous one is still working or waiting for you is skipped. Runs never overlap.
+- **Permissions:** saving an automation is consent to its scheduled runs exactly as shown. Pi runs use Automatic approval with the project's command policy and sandbox. Codex and Claude Code runs use the mode the automation names, under their own rules: Plait's approvals and sandbox do not cover them. Scheduled runs never commit, push or change settings. If the project or folder is moved or deleted, the automation pauses and says why until you fix it and press **Resume**.
 
 ## Settings
 
