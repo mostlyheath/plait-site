@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Docs from '../../layouts/Docs.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('docs');
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+---
+<Docs
+  title={`${page.data.label} · Plait docs`}
+  description={`${page.data.title}: Plait documentation.`}
+  current={page.id}
+  headings={headings}
+  source={page.data.source}
+  commit={page.data.commit}
+>
+  <article class="prose">
+    <h1>{page.data.title}</h1>
+    <Content />
+  </article>
+</Docs>

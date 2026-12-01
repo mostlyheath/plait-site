@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Docs from '../../layouts/Docs.astro';
+
+const pages = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const blurbs: Record<string, string> = {
+  guide: 'Install, machines, projects and threads, approvals, Git review, undo, Linear, automations, settings and troubleshooting.',
+  shortcuts: 'The default key bindings, and how to change them.',
+  automations: 'Threads the host runs on a schedule: what you see, missed runs, permissions and the host contract.',
+  remote: 'Run a host on Linux and reach it over SSH or Tailscale.',
+  'how-it-works': 'Follow a message from the app to the host and back, and what survives a closed window or a restart.',
+};
+---
+<Docs title="Plait docs" description="How to install and use Plait, a native Mac app for coding agents.">
+  <div class="prose">
+    <h1>Docs</h1>
+    <p>How to install and use Plait. These pages are copied from the <a href="https://github.com/mostlyheath/plait/tree/main/docs">docs in the repository</a>, which also hold the design and contract documents for people building Plait.</p>
+  </div>
+  <ul class="cards">
+    {pages.map((p) => (
+      <li>
+        <a href={`/docs/${p.id}`}>
+          <h2>{p.data.label}</h2>
+          <p>{blurbs[p.id] ?? p.data.title}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Docs>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+  }
+  .cards a {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--panel);
+    text-decoration: none;
+    color: var(--muted);
+    transition: border-color 0.15s;
+  }
+  .cards a:hover {
+    border-color: var(--edge);
+  }
+  .cards h2 {
+    font-size: 1.1rem;
+  }
+  .cards p {
+    font-size: 0.93rem;
+  }
+</style>

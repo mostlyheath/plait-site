@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "sync-docs": "node scripts/sync-docs.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "generate-types": "cf workers types",

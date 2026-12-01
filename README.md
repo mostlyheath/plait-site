@@ -4,7 +4,7 @@ The marketing site for [Plait](https://github.com/mostlyheath/plait), a native
 Mac app for working with coding agents. It is live at
 <https://plait.mostlyheath.com>.
 
-The site is a single static page built with [Astro](https://astro.build) and
+The site is a home page and the user docs, built with [Astro](https://astro.build) and
 served from Cloudflare Workers static assets. Its copy follows Plait's own
 [README](https://github.com/mostlyheath/plait/blob/main/README.md) and docs:
 it describes shipped behaviour only, and marks planned work as planned.
@@ -20,6 +20,23 @@ npm ci
 npm run dev      # http://localhost:4321
 npm run build    # static output in .cloudflare/output/v1/workers/default/assets
 ```
+
+## Docs
+
+`/docs` publishes Plait's "Use Plait" docs (the guide, shortcuts,
+automations, remote hosts and the walkthrough). They are copied from a plait
+checkout beside this one, at a committed revision, into `src/content/docs/`:
+
+```sh
+npm run sync-docs              # from ../plait at origin/main
+npm run sync-docs -- v0.1.0-preview.87
+PLAIT_DIR=/path/to/plait npm run sync-docs
+```
+
+Links to the other published docs stay on the site; every other repository
+link points at GitHub. Each page names the file and commit it came from.
+Commit the synced files, then deploy. To publish another doc, add it to
+`pages` in `scripts/sync-docs.mjs`.
 
 ## Deploy
 

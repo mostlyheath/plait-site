@@ -1,0 +1,74 @@
+---
+import Braid from './Braid.astro';
+import mark from '../assets/mark.svg';
+import { doc, releases, repo } from '../site';
+---
+<footer class="footer">
+  <div class="footer-braid" aria-hidden="true"><Braid width={1600} height={90} periods={7} /></div>
+  <div class="wrap footer-row">
+    <a class="brand" href="/" aria-label="Plait home">
+      <img src={mark.src} width="18" height="22" alt="" />
+      <span>Plait</span>
+    </a>
+    <nav aria-label="Footer">
+      <a href={repo}>GitHub</a>
+      <a href={releases}>Releases</a>
+      <a href="/docs">Docs</a>
+      <a href={doc('docs/ROADMAP.md')}>Roadmap</a>
+      <a href={doc('CONTRIBUTING.md')}>Contribute</a>
+    </nav>
+    <p class="fine">MIT licensed. © 2026 Heath Blandford.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    border-top: 1px solid var(--border);
+    padding-block: 3rem 3.5rem;
+    overflow: hidden;
+  }
+  .footer-braid {
+    opacity: 0.35;
+    margin-bottom: 2.2rem;
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+  .footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--strong);
+    font-weight: 600;
+    font-size: 1.08rem;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  nav a:hover {
+    color: var(--strong);
+  }
+  .fine {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--subtle);
+  }
+  @media (max-width: 900px) {
+    .fine {
+      margin-left: 0;
+    }
+  }
+</style>

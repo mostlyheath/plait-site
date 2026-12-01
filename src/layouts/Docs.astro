@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import Base from './Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { repo } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: string;
+  headings?: { depth: number; slug: string; text: string }[];
+  source?: string;
+  commit?: string;
+}
+const { title, description, current, headings = [], source, commit } = Astro.props;
+const pages = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const sections = headings.filter((h) => h.depth === 2);
+---
+<Base title={title} description={description}>
+  <SiteHeader current="docs" />
+  <div class="wrap docs">
+    <nav class="sidebar" aria-label="Docs">
+      <p class="eyebrow">Use Plait</p>
+      <ul>
+        {pages.map((p) => (
+          <li><a href={`/docs/${p.id}`} aria-current={p.id === current ? 'page' : undefined}>{p.data.label}</a></li>
+        ))}
+      </ul>
+      <p class="eyebrow">Develop Plait</p>
+      <ul>
+        <li><a href={`${repo}/blob/main/CONTRIBUTING.md`}>Contributing ↗</a></li>
+        <li><a href={`${repo}/blob/main/docs/ARCHITECTURE.md`}>Architecture ↗</a></li>
+        <li><a href={`${repo}/blob/main/docs/HOST.md`}>Host contract ↗</a></li>
+        <li><a href={`${repo}/blob/main/docs/ROADMAP.md`}>Roadmap ↗</a></li>
+        <li><a href={`${repo}/blob/main/docs/README.md`}>All docs ↗</a></li>
+      </ul>
+    </nav>
+    <main id="main" class="content">
+      <slot />
+      {source && commit && (
+        <p class="provenance">
+          From <a href={`${repo}/blob/${commit}/${source}`}><code>{source}</code></a> at
+          <a href={`${repo}/commit/${commit}`}><code>{commit.slice(0, 7)}</code></a>.
+          <a href={`${repo}/edit/main/${source}`}>Suggest a change</a>.
+        </p>
+      )}
+    </main>
+    {sections.length > 1 && (
+      <nav class="toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ul>
+          {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ul>
+      </nav>
+    )}
+  </div>
+  <SiteFooter />
+</Base>
+
+<style>
+  .docs {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr) 14rem;
+    gap: 3rem;
+    align-items: start;
+    padding-block: 2.5rem 5rem;
+  }
+  .sidebar,
+  .toc {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    font-size: 0.92rem;
+  }
+  .sidebar ul,
+  .toc ul {
+    list-style: none;
+    margin: 0.6rem 0 1.8rem;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .sidebar a,
+  .toc a {
+    display: block;
+    padding: 0.28rem 0.6rem;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+    line-height: 1.35;
+  }
+  .sidebar a:hover,
+  .toc a:hover {
+    color: var(--strong);
+  }
+  .sidebar a[aria-current='page'] {
+    color: var(--strong);
+    border-color: var(--braid-2);
+    background: var(--panel);
+  }
+  .toc {
+    font-size: 0.85rem;
+  }
+  .provenance {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--subtle);
+  }
+  .provenance a {
+    color: inherit;
+  }
+  @media (max-width: 1100px) {
+    .docs {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+    .toc {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .docs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-top: 1rem;
+    }
+    .sidebar {
+      position: static;
+      max-height: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 1rem;
+    }
+    .sidebar a {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .sidebar a[aria-current='page'] {
+      border-color: var(--braid-2);
+    }
+  }
+</style>

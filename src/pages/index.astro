@@ -2,8 +2,10 @@
 import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Braid from '../components/Braid.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { doc, releases, repo } from '../site';
 import Window from '../components/Window.astro';
-import mark from '../assets/mark.svg';
 import hero from '../assets/screens/hero.png';
 import heroLight from '../assets/screens/hero-light.png';
 import changes from '../assets/screens/changes.png';
@@ -30,9 +32,6 @@ const heroSources = [
 ];
 const heroFallback = await getImage({ src: hero, width: 1400, format: 'webp' });
 
-const repo = 'https://github.com/mostlyheath/plait';
-const releases = `${repo}/releases`;
-const doc = (path: string) => `${repo}/blob/main/${path}`;
 
 const features = [
   {
@@ -87,19 +86,7 @@ const harnesses = [
   title="Plait — a native Mac app for coding agents"
   description="Start agent threads in your repositories, approve what they do, then review and commit the result, on this Mac or another machine. Native, open source, MIT."
 >
-  <header class="nav wrap">
-    <a class="brand" href="/" aria-label="Plait home">
-      <img src={mark.src} width="20" height="25" alt="" />
-      <span>Plait</span>
-    </a>
-    <nav aria-label="Primary">
-      <a href="#how">How it works</a>
-      <a href="#machines">Machines</a>
-      <a href={doc('docs/GUIDE.md')}>Guide</a>
-      <a href={repo}>GitHub</a>
-    </nav>
-    <a class="button small" href={releases}>Download</a>
-  </header>
+  <SiteHeader />
 
   <main id="main">
     <section class="hero">
@@ -122,7 +109,7 @@ const harnesses = [
             View on GitHub
           </a>
         </div>
-        <p class="fine">Free and open source under MIT. Plait is ad-hoc signed and not notarized (Developer ID signing is not planned); first open needs System Settings → Privacy &amp; Security → Open Anyway, once. <a href={doc('docs/GUIDE.md#install-and-updates')}>Install notes</a>.</p>
+        <p class="fine">Free and open source under MIT. Plait is ad-hoc signed and not notarized (Developer ID signing is not planned); first open needs System Settings → Privacy &amp; Security → Open Anyway, once. <a href="/docs/guide#install-and-updates">Install notes</a>.</p>
       </div>
       <div class="wrap hero-shot">
         <Window>
@@ -295,7 +282,7 @@ const harnesses = [
             <pre><code>curl --proto '=https' -fsSL \
   https://raw.githubusercontent.com/mostlyheath/plait/main/scripts/install.sh |
   bash -s -- --allow-unsigned</code></pre>
-            <p class="fine">Plait is ad-hoc signed and not notarized; Developer ID signing is not planned. The first open needs System Settings → Privacy &amp; Security → Open Anyway, once. Do not disable Gatekeeper; read the <a href={doc('docs/GUIDE.md#install-and-updates')}>install notes</a>. Updates are checked against signed manifests and wait until nothing is running.</p>
+            <p class="fine">Plait is ad-hoc signed and not notarized; Developer ID signing is not planned. The first open needs System Settings → Privacy &amp; Security → Open Anyway, once. Do not disable Gatekeeper; read the <a href="/docs/guide#install-and-updates">install notes</a>. Updates are checked against signed manifests and wait until nothing is running.</p>
           </div>
           <div>
             <h3>What it is not</h3>
@@ -308,60 +295,10 @@ const harnesses = [
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-braid" aria-hidden="true"><Braid width={1600} height={90} periods={7} /></div>
-    <div class="wrap footer-row">
-      <a class="brand" href="/" aria-label="Plait home">
-        <img src={mark.src} width="18" height="22" alt="" />
-        <span>Plait</span>
-      </a>
-      <nav aria-label="Footer">
-        <a href={repo}>GitHub</a>
-        <a href={releases}>Releases</a>
-        <a href={doc('docs/GUIDE.md')}>Guide</a>
-        <a href={doc('docs/README.md')}>Docs</a>
-        <a href={doc('docs/ROADMAP.md')}>Roadmap</a>
-        <a href={doc('CONTRIBUTING.md')}>Contribute</a>
-      </nav>
-      <p class="fine">MIT licensed. © 2026 Heath Blandford.</p>
-    </div>
-  </footer>
+  <SiteFooter />
 </Base>
 
 <style>
-  .nav {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding-block: 1.1rem;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: var(--strong);
-    font-weight: 600;
-    font-size: 1.08rem;
-    text-decoration: none;
-  }
-  .nav nav {
-    display: flex;
-    gap: 1.4rem;
-    margin-left: auto;
-  }
-  .nav nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.95rem;
-  }
-  .nav nav a:hover {
-    color: var(--strong);
-  }
-  .button.small {
-    padding: 0.5em 0.9em;
-    font-size: 0.9rem;
-  }
-
   .hero {
     position: relative;
     padding-top: clamp(2.5rem, 6vw, 4.75rem);
@@ -654,40 +591,6 @@ const harnesses = [
     line-height: 1.55;
   }
 
-  .footer {
-    position: relative;
-    border-top: 1px solid var(--border);
-    padding-block: 3rem 3.5rem;
-    overflow: hidden;
-  }
-  .footer-braid {
-    opacity: 0.35;
-    margin-bottom: 2.2rem;
-    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
-  }
-  .footer-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.2rem 2rem;
-  }
-  .footer-row nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.3rem;
-  }
-  .footer-row nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.92rem;
-  }
-  .footer-row nav a:hover {
-    color: var(--strong);
-  }
-  .footer-row .fine {
-    margin-left: auto;
-  }
-
   @media (max-width: 900px) {
     .diagram {
       grid-template-columns: 1fr;
@@ -711,18 +614,9 @@ const harnesses = [
     .split.reverse .split-copy {
       order: 0;
     }
-    .footer-row .fine {
-      margin-left: 0;
-    }
   }
 
   @media (max-width: 640px) {
-    .nav nav {
-      display: none;
-    }
-    .nav .button.small {
-      margin-left: auto;
-    }
     body {
       font-size: 16px;
     }

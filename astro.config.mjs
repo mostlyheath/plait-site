@@ -10,5 +10,9 @@ export default defineConfig({
   output: 'static',
   build: { inlineStylesheets: 'always' },
   session: false,
+  // Both themes are written as CSS variables; global.css picks one per colour scheme.
+  markdown: {
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+  },
   adapter: cloudflare({ imageService: 'compile', imagesBindingName: false }),
 });
