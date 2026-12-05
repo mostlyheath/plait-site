@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderDiagrams } from './diagrams.mjs';
 
 const repo = 'https://github.com/mostlyheath/plait';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,6 +81,7 @@ const commit = git('rev-parse', '--verify', `${ref}^{commit}`).trim();
 mkdirSync(out, { recursive: true });
 for (const f of readdirSync(out)) if (f.endsWith('.md')) rmSync(join(out, f));
 
+const read = new Map();
 pages.forEach((page, order) => {
   const source = git('show', `${commit}:${page.file}`);
   const match = source.match(/^# (.+)\n/);
@@ -96,8 +98,11 @@ pages.forEach((page, order) => {
     '---',
     '',
   ].join('\n');
-  writeFileSync(join(out, `${page.slug}.md`), front + body);
+  read.set(page.slug, { front, body });
 });
+// Diagrams are drawn after every page is read, in one browser session.
+const drawn = await renderDiagrams(new Map([...read].map(([slug, page]) => [slug, page.body])));
+for (const [slug, page] of read) writeFileSync(join(out, `${slug}.md`), page.front + drawn.get(slug));
 rmSync(imagesOut, { recursive: true, force: true });
 if (images.size) mkdirSync(imagesOut, { recursive: true });
 for (const image of images) {

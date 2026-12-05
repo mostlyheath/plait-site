@@ -301,3 +301,30 @@ img {
   border-top: 1px solid var(--border);
   margin-block: 2.5em;
 }
+
+/* Diagrams are drawn at sync time for each colour scheme (scripts/diagrams.mjs). */
+.diagram {
+  margin: 1.75rem 0;
+  padding: 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.diagram svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+.diagram-light {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  .diagram-dark {
+    display: none;
+  }
+  .diagram-light {
+    display: block;
+  }
+}

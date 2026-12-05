@@ -42,6 +42,12 @@ link points at GitHub. Each page names the file and commit it came from.
 Commit the synced files, then deploy. To publish another doc, add it to
 `pages` in `scripts/sync-docs.mjs`.
 
+A ` ```mermaid ` block becomes inline SVG during the sync, drawn once for the
+dark and once for the light palette (`scripts/diagrams.mjs`). That step runs
+a headless Chromium through `playwright-core`. Install its browser once with
+`npx playwright-core install chromium-headless-shell`. An `accTitle:` line in
+the block becomes the diagram's accessible label.
+
 ## Deploy
 
 Deploys use the Cloudflare [`cf` CLI](https://developers.cloudflare.com/cf/),

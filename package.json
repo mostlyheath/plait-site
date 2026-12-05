@@ -19,6 +19,8 @@
     "sharp": "0.35.5"
   },
   "devDependencies": {
-    "cf": "1.0.0-rc.5"
+    "cf": "1.0.0-rc.5",
+    "mermaid": "12.4.1",
+    "playwright-core": "1.65.2"
   }
 }
