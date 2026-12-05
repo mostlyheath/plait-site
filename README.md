@@ -23,15 +23,19 @@ npm run build    # static output in .cloudflare/output/v1/workers/default/assets
 
 ## Docs
 
-`/docs` publishes Plait's "Use Plait" docs (the guide, shortcuts,
-automations, remote hosts and the walkthrough). They are copied from a plait
-checkout beside this one, at a committed revision, into `src/content/docs/`:
+`/docs` publishes Plait's "Use Plait" docs: Get started, the Guide and its
+pages, shortcuts, remote hosts and the walkthrough. They are copied from a
+plait checkout beside this one, at a committed revision, into
+`src/content/docs/`, with their pictures in `public/docs/images/`:
 
 ```sh
-npm run sync-docs              # from ../plait at origin/main
-npm run sync-docs -- v0.1.0-preview.87
-PLAIT_DIR=/path/to/plait npm run sync-docs
+npm run sync-docs -- v0.1.0-preview.91   # the latest release tag
+PLAIT_DIR=/path/to/plait npm run sync-docs -- v0.1.0-preview.91
 ```
+
+The published docs follow the latest release tag, not `main`, so they describe
+the app people have installed. Sync after each release. With no tag the script
+reads `origin/main`, which is for previewing unreleased docs only.
 
 Links to the other published docs stay on the site; every other repository
 link points at GitHub. Each page names the file and commit it came from.

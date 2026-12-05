@@ -9,6 +9,7 @@ const docs = defineCollection({
     title: z.string(),
     label: z.string(),
     order: z.number(),
+    group: z.string().optional(),
     source: z.string(),
     commit: z.string(),
   }),

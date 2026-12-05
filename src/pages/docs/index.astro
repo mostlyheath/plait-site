@@ -2,11 +2,12 @@
 import { getCollection } from 'astro:content';
 import Docs from '../../layouts/Docs.astro';
 
-const pages = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+// The Guide's own pages are reached from the Guide, so the cards stay few.
+const pages = (await getCollection('docs')).filter((p) => !p.data.group).sort((a, b) => a.data.order - b.data.order);
 const blurbs: Record<string, string> = {
-  guide: 'Install, machines, projects and threads, approvals, Git review, undo, Linear, automations, settings and troubleshooting.',
+  'get-started': 'From the download to your first commit, one step at a time.',
+  guide: 'Install, machines, projects and threads, approvals, Git review, undo, Linear, automations, settings and troubleshooting, one page each.',
   shortcuts: 'The default key bindings, and how to change them.',
-  automations: 'Threads the host runs on a schedule: what you see, missed runs, permissions and the host contract.',
   remote: 'Run a host on Linux and reach it over SSH or Tailscale.',
   'how-it-works': 'Follow a message from the app to the host and back, and what survives a closed window or a restart.',
 };

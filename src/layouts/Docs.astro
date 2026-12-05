@@ -24,7 +24,7 @@ const sections = headings.filter((h) => h.depth === 2);
       <p class="eyebrow">Use Plait</p>
       <ul>
         {pages.map((p) => (
-          <li><a href={`/docs/${p.id}`} aria-current={p.id === current ? 'page' : undefined}>{p.data.label}</a></li>
+          <li class={p.data.group ? 'sub' : undefined}><a href={`/docs/${p.id}`} aria-current={p.id === current ? 'page' : undefined}>{p.data.label}</a></li>
         ))}
       </ul>
       <p class="eyebrow">Develop Plait</p>
@@ -91,6 +91,9 @@ const sections = headings.filter((h) => h.depth === 2);
     text-decoration: none;
     line-height: 1.35;
   }
+  .sidebar .sub a {
+    padding-left: 1.35rem;
+  }
   .sidebar a:hover,
   .toc a:hover {
     color: var(--strong);
@@ -141,6 +144,9 @@ const sections = headings.filter((h) => h.depth === 2);
     .sidebar a {
       border: 1px solid var(--border);
       border-radius: 999px;
+    }
+    .sidebar .sub a {
+      padding-left: 0.6rem;
     }
     .sidebar a[aria-current='page'] {
       border-color: var(--braid-2);
