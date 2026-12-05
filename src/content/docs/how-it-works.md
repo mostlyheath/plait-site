@@ -1,9 +1,9 @@
 ---
 title: "How Plait works"
 label: "How Plait works"
-order: 4
+order: 15
 source: "docs/WALKTHROUGH.md"
-commit: "42b04ad0bc4e5466ddf77805383a3fd1a63d4040"
+commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
 ---
 A thread belongs to the machine that holds its checkout. The Mac app sends a
 message to that machine's host. Once the host accepts it, you can close the
@@ -81,6 +81,17 @@ flowchart TB
   [Downloads](https://github.com/mostlyheath/plait/blob/main/crates/plait-release/src/lib.rs) · [Installation](https://github.com/mostlyheath/plait/blob/main/crates/plait-release/src/install.rs) ·
   [Manifest verification](https://github.com/mostlyheath/plait/blob/main/crates/plait-protocol/src/update.rs)
 
+A **provider** supplies the model. A **harness** such as Pi runs the
+conversation and translates the model's requests into tool calls, so the
+model never opens a file itself.
+
+The Rust [workspace](https://github.com/mostlyheath/plait/blob/main/Cargo.toml) has no shared core crate. Client
+state that works without a window is in `plait-client`. Code that reads a
+repository or restores a file is in `plait-engine`. The desktop binary is
+`plait`. The agent runtime is the Node package `@plait/runtime` in
+`runtime/`, not a Rust crate. [`plait-interop-tests`](https://github.com/mostlyheath/plait/blob/main/crates/plait-interop-tests/tests)
+exercises transport boundaries in tests only. It is not part of the running app.
+
 **Planned.** A future iOS app could reuse the client layer. The current iOS
 check compiles that library with its default features disabled.
 [Crate boundaries](https://github.com/mostlyheath/plait/blob/main/docs/ARCHITECTURE.md#crate-boundaries) · [Dependency checks](https://github.com/mostlyheath/plait/blob/main/scripts/check.sh)
@@ -143,7 +154,7 @@ sequenceDiagram
 
 ### From draft to accepted input
 
-`message_box` places the draft, model and permission controls beside Send.
+`message_box` places the draft, model, approvals and permissions controls beside Send.
 `Composer::submit` emits `ComposerEvent::Submit` with the text and draft
 revision. Input-method composition blocks submission. On a new draft tab,
 the first send also needs a host thread. Creating that thread binds it to a
@@ -219,10 +230,13 @@ They share admission, checkout recording, and the thread view. They differ
 in how the model receives the input and who enforces tool permissions.
 [Harness dispatch](https://github.com/mostlyheath/plait/blob/main/runtime/src/external/registry.ts) · [Run and adapters](https://github.com/mostlyheath/plait/blob/main/runtime/src/runtime.ts)
 
-- **Pi.** `TurnExecutor.open` opens the thread's conversation.
+- **Pi.** Pi runs through `@earendil-works/pi-durable`, pinned to an exact
+  version in `runtime/package.json`. It is a library loaded by the host runtime, not a
+  separate service. Codex and Claude Code do not run inside that conversation.
+  `TurnExecutor.open` opens the thread's conversation.
   `TurnExecutor.run` submits the input using the selected model, thinking
-  level and turn limit. Plait supplies Pi's tools. The run's Ask or Auto
-  choice governs ordinary edit and command approvals. The project command
+  level and turn limit. Plait supplies Pi's tools. The run's Approvals
+  choice (Ask each time or Automatic) governs ordinary edit and command approvals. The project command
   policy separately chooses sandboxed or trusted execution. Linux refuses
   sandboxed commands. [Turn executor](https://github.com/mostlyheath/plait/blob/main/runtime/src/turn-executor.ts) ·
   [Tools](https://github.com/mostlyheath/plait/blob/main/runtime/src/tools.ts) · [Command policy](https://github.com/mostlyheath/plait/blob/main/runtime/src/command/policy.ts)
@@ -419,7 +433,7 @@ by default. [Survival tests](https://github.com/mostlyheath/plait/blob/main/runt
 
 ## 4. Several machines
 
-**Built.** A window uses one machine at a time. The control at the foot of
+**Built.** A window uses one machine at a time. The control at the top of
 the sidebar identifies the current machine. All three connection methods
 lead to the host that owns its folders, provider setup, threads and Git.
 
@@ -433,6 +447,9 @@ lead to the host that owns its folders, provider setup, threads and Git.
   `plait-host bridge` as the remote user. SSH handles authentication and
   host keys. The bridge carries multiple request and watch streams over that
   one link and opens connections to the remote user's private host socket.
+  Network Git operations there use the host's credentials, so a successful
+  SSH login from this Mac does not mean the host can push to a Git remote.
+  [Remote hosts](/docs/remote)
   [SSH invocation](https://github.com/mostlyheath/plait/blob/main/crates/plait-client/src/remote/ssh_process.rs) · [Link](https://github.com/mostlyheath/plait/blob/main/crates/plait-client/src/remote/link.rs) ·
   [Host bridge](https://github.com/mostlyheath/plait/blob/main/crates/plait-host/src/bridge.rs)
 - **Tailnet.** `tailnet::connect` opens a TCP connection to the configured
@@ -451,20 +468,24 @@ old thread list and project view, and reconnects. `switch_machine_tabs`
 saves the outgoing tabs and starts with an empty set until the incoming
 machine's tabs are read. A new link to the same machine can retain the
 settled view. Late connection results are checked against the current attempt.
+Adding a machine runs its checks before anything is saved: the sheet reports
+each result to `machine_add::Flow`, which drops a reply to an older attempt,
+and switching uses the link the last check opened.
+[Add a machine](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/machine_add.rs) · [Its checks](https://github.com/mostlyheath/plait/blob/main/crates/plait-client/src/machine_add.rs) ·
 [Machine selection](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/settings_machines.rs) · [Client switch](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/mod.rs) ·
 [Tab switch](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/tab_persistence.rs)
 
-The window title names the remote machine. The paths in the new view refer
+The header chip, the message box and the window title name the machine. The paths in the new view refer
 to that machine. Switching leaves accepted work running on the old one.
 Returning reads that host's current state, including work completed while
 the window was elsewhere. [Machine controls](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/settings_machines.rs) ·
 [Remote paths](/docs/remote)
 
-**Planned.** Several independent machines in one sidebar are next. Hosts
-can already report project fingerprints, and the client has a `group`
-function for matching project copies. The combined sidebar still needs
-machine-aware state for paths that can occur on more than one host.
-[Project grouping](https://github.com/mostlyheath/plait/blob/main/crates/plait-client/src/projects.rs) · [Roadmap](https://github.com/mostlyheath/plait/blob/main/docs/ROADMAP.md#next)
+**Built.** With more than one machine saved, the sidebar also lists the other
+machines' projects and threads as each last reported them. A thread on another
+machine opens from its card and moves the window there. A window still works
+on one machine at a time.
+[Sidebar rows](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/elsewhere.rs) · [Guide](/docs/guide) · [Roadmap](https://github.com/mostlyheath/plait/blob/main/docs/ROADMAP.md#now--next--later)
 
 **Verification limits.** A live Mac-to-Linux run over both SSH and Tailscale,
 including closing and reopening the client, remains open. Interop tests and
@@ -490,7 +511,7 @@ of writes at older versions. Version selection is per request.
 | Version | What a client can ask for |
 | --- | --- |
 | 1 | Create a thread, submit, watch, approve and stop. Omitting the version selects this shape. |
-| 2 | Choose Ask or Auto on a submission and see which message a tool follows. |
+| 2 | Choose Ask each time or Automatic on a submission and see which message a tool follows. |
 | 3 | Page through history, watch thread summaries, configure a thread and queue or steer input. |
 | 4 | Discover harnesses and select the harness and its mode for a thread. |
 | 5 | Read retained turn records and request Undo. |
@@ -629,19 +650,21 @@ reaches `main`. Publishing a preview is a separate decision.
    paths changed since the last preview, there is nothing to publish.
    The release run relies on the tested `main` and does not rerun `check`.
    [Release plan](https://github.com/mostlyheath/plait/blob/main/scripts/release_plan.py) · [Maintainer procedure](https://github.com/mostlyheath/plait/blob/main/docs/RELEASING.md#how-a-change-reaches-a-release)
-4. **Build and install.** `package` builds the Mac app, host and installers
-   and runs `smoke-installer-macos.sh` against that build. The Linux matrix
+4. **Build and install.** `package` builds, signs and notarizes the Mac app,
+   host and installers on the self-hosted Mac. `installer-test` runs
+   `smoke-installer-macos.sh` against that signed build on a disposable
+   GitHub runner. The Linux matrix
    tests its packaged hosts. The advisory `acceptance` job uses the Mac
    package from this run. Publication does not wait for native acceptance.
-   [Mac packaging](https://github.com/mostlyheath/plait/blob/main/scripts/build-macos.sh) · [Installer smoke test](https://github.com/mostlyheath/plait/blob/main/scripts/smoke-installer-macos.sh) ·
+   [Mac packaging](https://github.com/mostlyheath/plait/blob/main/scripts/build-macos.sh) · [Signing](https://github.com/mostlyheath/plait/blob/main/scripts/signing_macos.py) · [Installer smoke test](https://github.com/mostlyheath/plait/blob/main/scripts/smoke-installer-macos.sh) ·
    [Linux archive smoke test](https://github.com/mostlyheath/plait/blob/main/scripts/smoke_linux_host.py)
-5. **Publish.** `publish` depends on `plan`, `package` and `linux-host`.
+5. **Publish.** `publish` depends on `plan`, `package`, `installer-test` and `linux-host`.
    It verifies the uploaded checksums, creates and signs update manifests,
    and publishes a GitHub prerelease at the built revision. A combined
    release includes the legacy `update.json`, component manifests and
    Linux host manifests. The Mac in-app installer still checks the bundled
-   host against the signed release. Preview apps are ad-hoc signed and
-   lack Developer ID signing and notarization.
+   host against the signed release. Release apps are Developer ID signed and
+   notarized; development builds are ad-hoc signed.
    [Publish job](https://github.com/mostlyheath/plait/blob/main/.github/workflows/macos.yml) · [Manifests](https://github.com/mostlyheath/plait/blob/main/scripts/update_manifest.py) ·
    [Mac update installation](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/update/install.rs)
 
@@ -654,3 +677,26 @@ a live provider. CI runs on macOS 26. The minimum supported macOS release
 needs separate exercise. The installed-runtime suite runs at release time,
 and an advisory native result is independent of whether a preview was
 published. [Verification](https://github.com/mostlyheath/plait/blob/main/docs/VERIFICATION.md#known-gaps) · [Release workflow](https://github.com/mostlyheath/plait/blob/main/.github/workflows/macos.yml)
+
+## 7. Where to start reading the code
+
+Read these in order, with one sent message in mind. No build or provider
+account is needed.
+
+1. [Composer](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/composer/mod.rs) and
+   [draft revisions](https://github.com/mostlyheath/plait/blob/main/crates/plait/src/ui/composer/draft.rs): what can change
+   while a send is in flight?
+2. [Admission](https://github.com/mostlyheath/plait/blob/main/runtime/src/admission.ts) and
+   [checkout queue](https://github.com/mostlyheath/plait/blob/main/runtime/src/checkout-queue.ts): when is work allowed
+   to start?
+3. [Pi turn executor](https://github.com/mostlyheath/plait/blob/main/runtime/src/turn-executor.ts): where does a proposed
+   tool call wait for a decision?
+4. [Records](https://github.com/mostlyheath/plait/blob/main/runtime/src/records.ts) and
+   [turn review](https://github.com/mostlyheath/plait/blob/main/runtime/src/turn-review.ts): how can you still inspect an
+   earlier turn's edit after a later commit?
+5. [Workspace](https://github.com/mostlyheath/plait/blob/main/runtime/src/workspace.ts) and
+   [device state](https://github.com/mostlyheath/plait/blob/main/runtime/src/devices.ts): what does a newly connected
+   window need to reconstruct?
+
+For the controls, use the [Guide](/docs/guide). For the current host-first split,
+use [Host-first Plait](https://github.com/mostlyheath/plait/blob/main/docs/HOST-FIRST.md).

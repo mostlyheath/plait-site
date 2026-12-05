@@ -1,9 +1,9 @@
 ---
 title: "Remote hosts"
 label: "Remote hosts"
-order: 3
+order: 14
 source: "docs/REMOTE.md"
-commit: "42b04ad0bc4e5466ddf77805383a3fd1a63d4040"
+commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
 ---
 Plait connects a Mac window to one local or remote machine at a time. Remote
 hosts run on macOS or Linux and are reached over SSH or an opt-in Tailscale
@@ -39,7 +39,7 @@ the same format as `update-host.json`, each with its own build ID.
 ## Agent CLIs on a host
 
 Pi is part of the host, so a new machine can run threads with a provider key
-or sign-in alone. For Codex and Claude Code, **Settings → Agents** shows each
+or sign-in alone. For Codex and Claude Code, **Settings → New threads** shows each
 one's state on the connected machine:
 
 - **Not installed · Install.** The host installs the version Plait is tested
@@ -99,9 +99,13 @@ work on Linux; worktree build-output cloning is macOS-only.
 
 ## Connect over SSH
 
-In **Settings → Machines**, add a name and an SSH destination. Open a remote
-project by browsing that machine's folders. To switch machines, open the machine menu at the foot
-of the sidebar. The window title names the connected remote machine.
+Choose **Add machine…** in the machine menu or **Settings → Machines** and type the
+machine's name, `user@host`, or an SSH alias. Plait reaches it, looks for its
+host, offers to install one if there is none, and connects before anything is
+saved. Open a remote
+project by browsing that machine's folders. To switch machines, open the machine menu from the
+header's machine chip or the machine control at the top of the sidebar. The header, the message box and the window title
+name the machine the window works on.
 
 The client runs `ssh -T` in batch mode and starts `plait-host bridge` as the
 remote user, from PATH or `~/.local/bin`. The bridge connects to the host's owner-only socket; `--store PATH`
@@ -121,8 +125,9 @@ plait-host install-service --tailnet
 The owner host service must also run. Alternatively start the listener with
 `plait-host serve --tailnet [--port 7419] [--store PATH]`. Use
 `plait-host tailnet allow <login>` for another login; tagged nodes also require
-`plait-host tailnet allow-node <name>`. Configure the machine in Settings with
-its tailnet `host:port`.
+`plait-host tailnet allow-node <name>`. In **Add machine…**, open **Connection
+options**, choose **Tailscale directly**, and give the machine's tailnet name and
+port. SSH to the machine's Tailscale name works without this listener.
 
 The listener binds only its Tailscale addresses, never a wildcard address. It
 asks the local Tailscale service to identify each peer before reading protocol

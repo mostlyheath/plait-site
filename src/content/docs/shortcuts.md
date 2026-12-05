@@ -1,11 +1,11 @@
 ---
 title: "Keyboard shortcuts"
 label: "Keyboard shortcuts"
-order: 1
+order: 13
 source: "docs/SHORTCUTS.md"
-commit: "42b04ad0bc4e5466ddf77805383a3fd1a63d4040"
+commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
 ---
-Default shortcuts for Plait on macOS. Customize application shortcuts in **Settings → Keyboard**, which records keystrokes, searches actions, flags conflicts (requiring **Reassign**), clears bindings, and restores defaults.
+Default shortcuts for Plait on macOS. Customize application shortcuts in **Settings → Keyboard**, which records keystrokes, searches actions, flags conflicts (requiring **Reassign**), and clears or restores bindings from each row's **⋯** menu (the menu by the search field has **Reset all shortcuts**).
 
 ## Application shortcuts
 
@@ -35,7 +35,7 @@ This table matches `ACTIONS` in `crates/plait/src/ui/actions.rs` (checked by aut
 | Cmd-Option-Right | Focus Next Pane | `pane.next` |
 | Cmd-Option-Left | Focus Previous Pane | `pane.previous` |
 | Cmd-L | Toggle Panel | `view.toggle_inspector` |
-| Cmd-Shift-D | Toggle Diagnostics | `view.toggle_diagnostics` |
+| Cmd-Shift-D | Diagnostics | `view.toggle_diagnostics` |
 | Cmd-Shift-1 | Conversation | `view.conversation` |
 | Cmd-Shift-2 | Changes | `view.changes` |
 | Cmd-Y | History | `view.history` |
@@ -77,7 +77,7 @@ This table matches `ACTIONS` in `crates/plait/src/ui/actions.rs` (checked by aut
 
 Notes on application shortcuts:
 
-- **Machines.** Control-M opens the picker. Up and Down move through its choices, Return activates the highlighted choice, and Escape closes it. Machine shortcuts follow saved list order and can be rebound individually. Reconnect and Add machine… start unbound.
+- **Machines.** Control-M opens the picker; it has a search field only when more than eight machines are saved, and typing filters there. Up and Down move through its choices, Return activates the highlighted choice, and Escape closes it. Machine shortcuts follow saved list order and can be rebound individually. Reconnect and Add machine… start unbound. In the Add a machine sheet, Return in a field presses the main button and Escape closes the sheet.
 - **Commit.** With the commit message focused and the Commit button enabled, Cmd-Shift-C commits the staged changes, just like Return. Otherwise it opens Changes and focuses the commit message.
 - **Thread tabs.** All tab shortcuts, including **Show All Tabs…**, work with either **Hide** or **Show** in Settings → Appearance.
 - **Rebinding rules:** Text-editing keys and reserved macOS system shortcuts (such as `Cmd-Space`, `Cmd-Tab`, and `Cmd-Shift-3`–`5`) cannot be assigned. `Tab` and `Shift-Tab` always keep a binding. Each numbered jump set (`tab_jump.1`–`9` and `jump.1`–`9`) changes modifiers as one set.
