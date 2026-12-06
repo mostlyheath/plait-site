@@ -92,7 +92,7 @@ const harnesses = [
     <section class="hero">
       <div class="hero-braid" aria-hidden="true"><Braid width={1600} height={260} periods={4} /></div>
       <div class="wrap hero-copy">
-        <p class="eyebrow">Preview · macOS 15 on Apple Silicon</p>
+        <p class="eyebrow">v0.1.0 · macOS 15 on Apple Silicon</p>
         <h1>Threads that keep going when you close the window.</h1>
         <p class="lede">
           Plait is a native Mac app for coding agents. Start threads in your repositories,
@@ -279,7 +279,7 @@ const harnesses = [
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Status</p>
-          <h2 id="status-title">An early preview, built in the open.</h2>
+          <h2 id="status-title">v0.1.0, built in the open.</h2>
         </div>
         <div class="status-grid">
           <div>
@@ -287,8 +287,8 @@ const harnesses = [
             <p>Apple Silicon, macOS 15 or later, Git, and an account with a model provider. Download the DMG from <a href={releases}>Releases</a> and drag Plait into Applications (the DMG holds only Plait and an Applications shortcut), or install from Terminal:</p>
             <pre><code>curl --proto '=https' -fsSL \
   https://raw.githubusercontent.com/mostlyheath/plait/main/scripts/install.sh |
-  bash -s -- --allow-unsigned</code></pre>
-            <p class="fine">Plait is ad-hoc signed and not notarized; Developer ID signing is not planned. The first open needs System Settings → Privacy &amp; Security → Open Anyway, once. Do not disable Gatekeeper; read the <a href="/docs/guide#install-and-updates">install notes</a>. Updates are checked against signed manifests and wait until nothing is running.</p>
+  bash</code></pre>
+            <p class="fine">Plait is signed with a Developer ID and notarized by Apple, so it opens without a Gatekeeper prompt. Read the <a href="/docs/install">install notes</a>. Updates are checked against signed manifests and wait until nothing is running.</p>
           </div>
           <div>
             <h3>What it is not</h3>

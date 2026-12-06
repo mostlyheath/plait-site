@@ -4,7 +4,7 @@ label: "Changes and worktrees"
 order: 7
 group: "guide"
 source: "docs/guide/changes-and-worktrees.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 ![The Changes view with four staged files and the diff of src/client.rs, ready to commit](/docs/images/changes.png)
 
@@ -55,7 +55,7 @@ Git operations run on the machine that owns the checkout.
 
 ![The Worktrees tab with four branches, thread states, storage sizes, and the selected checkout's removal details](/docs/images/worktrees.png)
 
-Open a project's **Worktrees** tab from its sidebar menu, **File → Worktrees**, the command palette, or the worktree control in a thread’s message box.
+Open a project's **Worktrees** tab from its sidebar menu, **File → Worktrees**, the command palette, or the **⋯** menu of a thread that runs in a worktree.
 
 - The graph draws the main checkout's branch as the trunk and each worktree as a lane (capped at 300 commits), showing thread state, uncommitted and unpushed counts, commits kept only there, and each lane's size (walks stop at 50,000 entries or 250 ms and show **over** when clipped).
 - Hover over a lane's size to see source against build output, and over the word under the selected lane's name (**Removable**, or why not) to see its counts, its build output, and whether the build cache was warm or cold.

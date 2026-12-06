@@ -3,7 +3,7 @@ title: "Keyboard shortcuts"
 label: "Keyboard shortcuts"
 order: 13
 source: "docs/SHORTCUTS.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 Default shortcuts for Plait on macOS. Customize application shortcuts in **Settings → Keyboard**, which records keystrokes, searches actions, flags conflicts (requiring **Reassign**), and clears or restores bindings from each row's **⋯** menu (the menu by the search field has **Reset all shortcuts**).
 

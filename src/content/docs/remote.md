@@ -3,7 +3,7 @@ title: "Remote hosts"
 label: "Remote hosts"
 order: 14
 source: "docs/REMOTE.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 Plait connects a Mac window to one local or remote machine at a time. Remote
 hosts run on macOS or Linux and are reached over SSH or an opt-in Tailscale
@@ -121,6 +121,14 @@ On the Linux host, allow the owner's login and start the listener:
 plait-host tailnet allow --me
 plait-host install-service --tailnet
 ```
+
+If you turned the listener off, check that it is still off after updating to
+the release that first preserves this setting. The previously installed host
+runs that update and can turn the listener back on. Run
+`systemctl --user status plait-host-tailnet.service` on the Linux host and look
+for `inactive` and either `disabled` or `masked`. If needed, run
+`systemctl --user disable --now plait-host-tailnet.service` to turn it off again.
+Later updates keep the listener as you left it.
 
 The owner host service must also run. Alternatively start the listener with
 `plait-host serve --tailnet [--port 7419] [--store PATH]`. Use

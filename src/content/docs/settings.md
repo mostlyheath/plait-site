@@ -4,7 +4,7 @@ label: "Settings"
 order: 11
 group: "guide"
 source: "docs/guide/settings.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 ![The sample thread in Plait Light](/docs/images/conversation-light.png)
 
@@ -25,8 +25,9 @@ Press `Cmd-comma` (or **Plait → Settings…**) for application Settings, and o
   - The line naming the connected machine shows only when the host is not connected, with **Reconnect** and the recovery guide.
   - Whether the changed files show above the message box is **View → Toggle Changed Files**.
 - **Project settings:**
-  - **Commands** (Trusted vs Sandboxed), **MCP servers** and any problems with your Pi setup, **New threads** (busy-project behavior), and the **Linear** team link.
-  - **Advanced** starts closed every time the page opens; under it are **Build output** directories and the Pi agent's instructions, skills, and prompt templates (each row's **Open folder** shows when you point at it or tab to it).
+  - Below the title, the header names the project's machine and its checkout.
+  - Like Settings, the page groups its settings into cards: **Commands** (Trusted vs Sandboxed), **Pi agent** (instructions, **MCP servers**, and any problems with your Pi setup, plus folded lists for skills and prompt templates; each row's **Open folder** shows when you point at it or tab to it), **New threads** (busy-project behavior), and the **Linear** team link.
+  - **Advanced** starts closed every time the page opens; under it are **Build output** directories.
   - **Refresh agent setup** is in the command palette.
   - Worktrees are in **File → Worktrees** and the project's sidebar menu.
 

@@ -3,7 +3,7 @@ title: "Get started"
 label: "Get started"
 order: 0
 source: "docs/guide/get-started.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 This page takes you from the download to your first commit. You need an Apple Silicon Mac on macOS 15 or later, Git, and an account with a model provider. It is the short path; each step links to the page with the detail.
 
@@ -82,4 +82,5 @@ More in [Changes, History, Files, and Worktrees](/docs/changes-and-worktrees).
 - [Add a machine](/docs/machines) to run threads on another Mac or a Linux host.
 - [Use worktrees](/docs/changes-and-worktrees#worktrees) so threads do not write to the same checkout.
 - [Use Codex and Claude Code](/docs/models-and-approvals#agents-pi-codex-claude-code) as well as Pi.
+- [See the agents](/docs/threads#agents-started-by-claude-code) and background commands a Claude Code thread starts.
 - [Make an automation](/docs/automations) from a thread that the host runs on a schedule.

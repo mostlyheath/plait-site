@@ -4,7 +4,7 @@ label: "Models and approvals"
 order: 6
 group: "guide"
 source: "docs/guide/models-and-approvals.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 ## Providers and models
 
@@ -54,7 +54,7 @@ so naming continues when the desktop closes.
 
 - **Pi** (built in): Uses Plait's approvals and per-project command policy.
   - Pi threads load your user-level `AGENTS.md`, Pi skills, and prompt templates (listed in **Project settings** and offered via `/`).
-  - Pi also supports configured stdio and anonymous or header-key HTTP **MCP servers**: toggle servers per project in **Project settings → MCP servers**.
+  - Pi also supports configured stdio and anonymous or header-key HTTP **MCP servers**: toggle servers per project in **Project settings → Pi agent → MCP servers**.
   - Project-defined entries in `.pi/mcp.json` start disabled as **Needs review** and bind to their exact definition (changing the file disables them as **Changed**).
   - MCP browser OAuth and named CLIs are planned.
 - **Codex** and **Claude Code:** Configured in **Settings → New threads**, under **Agent harnesses**.

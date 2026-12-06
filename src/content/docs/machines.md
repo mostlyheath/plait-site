@@ -4,7 +4,7 @@ label: "Machines"
 order: 4
 group: "guide"
 source: "docs/guide/machines.md"
-commit: "b94998daa19941ed0afb0b9135011212231b8cde"
+commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
 ---
 - The header names the machine this window works on in its first chip, before the project, with the sidebar open or hidden, and it stays there when the window is too narrow for the project and branch.
   - Hover over it for how the machine is reached and whether it is connected.
