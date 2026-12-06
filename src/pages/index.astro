@@ -40,7 +40,7 @@ const features = [
   },
   {
     title: 'Automations',
-    body: 'Give a thread instructions and a schedule, once, hourly, daily, on weekdays or weekly, and the host runs it in a project or folder while you are away. Each run is a new turn in the same thread, so the agent sees what it did last time. Run now, pause, edit, or ask Pi to draft one for you to review.',
+    body: 'Give a thread instructions and a schedule, once, hourly, daily, on weekdays or weekly, and the host runs it in a project or folder while you are away. Each run is a new turn in the same thread, so the agent sees what it did last time. The form shows the next three run times before you save, and the thread lists every run and how it ended. Run now, pause, edit, or ask Pi to draft one for you to review.',
   },
   {
     title: 'Approvals you can read',
@@ -189,7 +189,7 @@ const harnesses = [
           <h2 id="how-title">Two parts: a host that does the work, an app that shows it.</h2>
           <p class="sub">
             The host runs on the machine that holds your code. It runs the agents and owns every
-            thread, project, worktree and undo record. The app is a fast native window onto a host.
+            thread, project, worktree and undo record. The app is a native window onto a host.
             It is written in Rust and drawn with GPUI. There is no web view.
           </p>
         </div>
@@ -242,10 +242,16 @@ const harnesses = [
             you opt in. The Mac installs and updates a Linux host over the same SSH connection.
           </p>
           <p>
-            Each machine keeps its own projects, tabs and unsent drafts. The control at the bottom
-            of the sidebar shows the current machine and switches between them.
+            Each machine keeps its own projects, tabs and unsent drafts. The header and the message
+            box name the machine a window works on, and the control at the top of the sidebar
+            switches between them. Its menu says what every saved machine is doing: threads working,
+            threads that need you, or that it cannot be reached.
           </p>
-          <p class="planned"><span class="tag">Planned</span> Several machines in one sidebar, with a project’s copies grouped across them.</p>
+          <p>
+            With more than one machine saved, choose All machines in that menu and the sidebar lists
+            every machine’s projects and threads, with a project’s copies grouped across them. Click a thread on another machine
+            and the window moves there. A new thread can choose its machine before you send it.
+          </p>
         </div>
         <Window compact>
           <Picture src={machines} formats={['avif', 'webp']} fallbackFormat="webp" widths={[700, 1200]} sizes="(min-width: 900px) 600px, 100vw" alt="Settings, Machines: the host on this Mac and a workstation reached over SSH, with Use, Remove and Add machine" />
