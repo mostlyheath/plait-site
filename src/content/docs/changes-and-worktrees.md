@@ -4,7 +4,7 @@ label: "Changes and worktrees"
 order: 7
 group: "guide"
 source: "docs/guide/changes-and-worktrees.md"
-commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
+commit: "b94998daa19941ed0afb0b9135011212231b8cde"
 ---
 ![The Changes view with four staged files and the diff of src/client.rs, ready to commit](/docs/images/changes.png)
 

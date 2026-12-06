@@ -4,7 +4,7 @@ label: "Troubleshooting"
 order: 12
 group: "guide"
 source: "docs/guide/troubleshooting.md"
-commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
+commit: "b94998daa19941ed0afb0b9135011212231b8cde"
 ---
 - **If the host restarts during a run:** Plait never loses what was already saved, and never repeats work behind your back.
   - **Kept:** every thread, its conversation up to the last saved event, its model and settings, your drafts and images, queued messages, and turn records for Undo. A record started before the restart is marked **After restart**, because edits made while the host was down can be in it.

@@ -3,7 +3,7 @@ title: "Get started"
 label: "Get started"
 order: 0
 source: "docs/guide/get-started.md"
-commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
+commit: "b94998daa19941ed0afb0b9135011212231b8cde"
 ---
 This page takes you from the download to your first commit. You need an Apple Silicon Mac on macOS 15 or later, Git, and an account with a model provider. It is the short path; each step links to the page with the detail.
 

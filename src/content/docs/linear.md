@@ -4,7 +4,7 @@ label: "Linear"
 order: 9
 group: "guide"
 source: "docs/guide/linear.md"
-commit: "56c54b8ed584570f3bdf88c84aaf6b77a81db3c7"
+commit: "b94998daa19941ed0afb0b9135011212231b8cde"
 ---
 - **Sign in:** Open **Settings → Providers**, find **Linear** below the providers, and paste a Linear personal API key (read access is enough to browse).
   - The host verifies the key with Linear, stores it privately (`0600`) on that host, and never returns it to the desktop.
