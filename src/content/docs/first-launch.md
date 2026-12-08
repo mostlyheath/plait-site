@@ -4,7 +4,7 @@ label: "First launch"
 order: 3
 group: "guide"
 source: "docs/guide/first-launch.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 Plait separates the desktop client from the host daemon (`plait-host`). On first launch from Applications, if no local host is running or installed, Plait unpacks its bundled host into `~/Library/Application Support/Plait/Host`, registers a per-user LaunchAgent (`dev.plait.host`), and connects to its owner-only socket at `~/.local/share/plait/host.sock`.
 

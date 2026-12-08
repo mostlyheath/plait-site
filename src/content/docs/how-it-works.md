@@ -3,7 +3,7 @@ title: "How Plait works"
 label: "How Plait works"
 order: 15
 source: "docs/WALKTHROUGH.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 A thread belongs to the machine that holds its checkout. The Mac app sends a
 message to that machine's host. Once the host accepts it, you can close the

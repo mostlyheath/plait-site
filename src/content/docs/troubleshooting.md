@@ -4,7 +4,7 @@ label: "Troubleshooting"
 order: 12
 group: "guide"
 source: "docs/guide/troubleshooting.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 - **If the host restarts during a run:** Plait never loses what was already saved, and never repeats work behind your back.
   - **Kept:** every thread, its conversation up to the last saved event, its model and settings, your drafts and images, queued messages, and turn records for Undo. A record started before the restart is marked **After restart**, because edits made while the host was down can be in it.
@@ -32,4 +32,5 @@ Do not delete `~/.local/share/plait` to clear an error.
 - **Stop unconfirmed:** If Plait cannot confirm that a stopped run's or Git command's processes exited (including after a host restart or a lingering Git hook/credential helper), the checkout header shows **Stop unconfirmed** and blocks new runs and Git writes there.
   1. Check for lingering processes using that folder.
   2. Click **Stop unconfirmed** and choose **Stop processes** (offered when Plait can verify the surviving Git process group) or **Confirm stopped** after verifying they have exited.
+  3. Once cleanup is finished, send a message to continue the thread.
 - **Isolated development instances:** Set absolute paths for `PLAIT_HOST_STORE`, `PLAIT_DESKTOP_STATE_DIR`, and `PLAIT_DESKTOP_PREFERENCES_FILE` together so test instances do not share state with your daily install.

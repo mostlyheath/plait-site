@@ -4,7 +4,7 @@ label: "Install and updates"
 order: 2
 group: "guide"
 source: "docs/guide/install.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 Download the **DMG** from [GitHub Releases](https://github.com/mostlyheath/plait/releases), open it, and drag **Plait** into **Applications**. Open Plait from Applications; on first launch it sets up its local host automatically. You need Git and a model provider account. No Xcode, Rust, or separate Node installation is required; the host bundles pinned Node **26.12.0** and its runtime.
 

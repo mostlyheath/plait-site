@@ -4,7 +4,7 @@ label: "Projects and threads"
 order: 5
 group: "guide"
 source: "docs/guide/threads.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 Opening a repository adds it to the sidebar. Selecting a thread switches its conversation, draft, and Git workspace together.
 

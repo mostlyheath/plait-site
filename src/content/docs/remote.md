@@ -3,7 +3,7 @@ title: "Remote hosts"
 label: "Remote hosts"
 order: 14
 source: "docs/REMOTE.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 Plait connects a Mac window to one local or remote machine at a time. Remote
 hosts run on macOS or Linux and are reached over SSH or an opt-in Tailscale

@@ -4,7 +4,7 @@ label: "Automations"
 order: 10
 group: "guide"
 source: "docs/guide/automations.md"
-commit: "0fc3c463d3dbcfc5e412074f5c698fd674ad2cc3"
+commit: "8797ff77aae92f39a4a69d7f1c1fbab69eb5fb36"
 ---
 An automation is a thread that runs on a schedule. You give it instructions
 once, say where it works and when, and the host runs it while you are away.
